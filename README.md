@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # IBList - To-Do List Web Application Backend
 
 A FastAPI-based backend for a multi-user to-do list application with secure authentication and data isolation.
@@ -181,8 +182,13 @@ MIT License
 
 For issues or questions, please open an issue on the repository.
 =======
+=======
+>>>>>>> origin/main
 # To-do-list-backend
 Team ImpactBridge AI to do list backend. 
 Stack
 -Supabase for auth services.
+<<<<<<< HEAD
 >>>>>>> 6c75a9cae434eb01499341154d6fa2a29b21d964
+=======
+>>>>>>> origin/main
