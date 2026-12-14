@@ -38,7 +38,7 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 COOKIE_OPTS = dict(
     httponly=True,
     secure=settings.ENVIRONMENT != "development",
-    samesite="strict",   # strict prevents cross-origin cookie sending (CSRF protection)
+    samesite="lax",   # lax allows cross-origin cookies while maintaining CSRF protection
     max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
 )
 
@@ -90,7 +90,7 @@ def login(request: Request, body: LoginRequest, response: Response, db: Session 
         value=tokens["refresh_token"],
         httponly=True,
         secure=settings.ENVIRONMENT != "development",
-        samesite="strict",
+        samesite="lax",
         max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400,
     )
 
@@ -208,7 +208,7 @@ def refresh(
         value=tokens["refresh_token"],
         httponly=True,
         secure=settings.ENVIRONMENT != "development",
-        samesite="strict",
+        samesite="lax",
         max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400,
     )
     return {"message": "Token refreshed"}

@@ -43,6 +43,23 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    # ── Trailing slash redirect middleware ────────────────────────────────
+    # FastAPI doesn't automatically redirect /path/ to /path
+    # This middleware handles both cases uniformly
+    @app.middleware("http")
+    async def redirect_trailing_slash(request: Request, call_next):
+        url = str(request.url)
+        # Only redirect if path has trailing slash AND is not root "/"
+        if url.endswith("/ ") or (url.endswith("/") and len(request.url.path) > 1):
+            # Remove trailing slash and any spaces
+            url = url.rstrip("/ ")
+            if url != str(request.url):
+                # Import redirect from starlette
+                from starlette.responses import RedirectResponse
+                return RedirectResponse(url=url, status_code=307)
+        response = await call_next(request)
+        return response
+
     # ── Security headers middleware ────────────────────────────────────────
     # Applied to every response. Protects against clickjacking, MIME sniffing,
     # information leakage, and gives browsers a strict referrer policy.
