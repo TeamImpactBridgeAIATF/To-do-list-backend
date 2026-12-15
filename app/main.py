@@ -9,7 +9,6 @@ from app.routers import health
 from app.routers import auth as auth_router
 from app.routers import lists as lists_router
 from app.routers import items as items_router
-from app.routers import test_email  # Test email endpoint
 from app.routers.admin import users as admin_users_router
 from app.routers.admin import data_recovery as admin_recovery_router
 from app.routers.admin import config as admin_config_router
@@ -111,10 +110,6 @@ def create_app() -> FastAPI:
 
     # Admin - Statistics
     app.include_router(admin_stats_router.router)
-
-    # Test email endpoint (REMOVE IN PRODUCTION!)
-    if settings.ENVIRONMENT != "production":
-        app.include_router(test_email.router)
 
     @app.get("/")
     async def root() -> dict[str, str]:
